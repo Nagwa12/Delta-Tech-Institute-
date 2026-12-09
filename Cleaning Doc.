@@ -1,0 +1,84 @@
+# Power Query Data Cleaning Documentation
+
+**Project:** Power BI -- Student Analytics\
+**Tables:** `Terms`, `Courses`, `Students`\
+**Tool:** Power Query Editor
+
+## 1. Terms Table
+
+  ---------------------------------------------------------------------------
+  Column             Data quality      Cleaning action   Purpose
+                     issue                               
+  ------------------ ----------------- ----------------- --------------------
+  `Course Code`      Inconsistent text Applied           Standardized course
+                     casing and extra  **UPPERCASE**,    codes and removed
+                     spaces            then **Trim** and leading, trailing,
+                                       **Clean**         and non-printing
+                                                         characters.
+
+  `attendance_pct`   Values were       Added a Custom    Converted values
+                     stored as whole   Column by         such as `85` into
+                     numbers rather    dividing the      `85%` (stored as
+                     than decimal      original value by `0.85`).
+                     percentages       `100`, then       
+                                       changed the       
+                                       result's data     
+                                       type to           
+                                       **Percentage**    
+
+  `Status`           Inconsistent      Applied           Standardized status
+                     capitalization    **Capitalize Each labels and removed
+                     and extra spaces  Word**, then      unwanted
+                                       **Trim** and      spaces/characters.
+                                       **Clean**         
+  ---------------------------------------------------------------------------
+
+### Duplicate removal
+
+-   Detected **422 duplicated rows** and removed them using Power
+    Query's **Remove Duplicates** operation.
+-   This reduces repeated records in the table.
+
+> **Validation note:** Confirm which columns were selected when removing
+> duplicates. Power Query identifies duplicates based on the selected
+> columns. If all columns were selected, only completely identical rows
+> were removed.
+
+## 2. Courses Table
+
+No specific data quality issues were identified during inspection.
+
+-   Applied **Trim** and **Clean** to all columns.
+-   This removes leading/trailing spaces and non-printing characters,
+    helping ensure consistent text values and more reliable matching.
+
+## 3. Students Table
+
+  -------------------------------------------------------------------------
+  Column              Data quality      Cleaning action   Purpose
+                      issue                               
+  ------------------- ----------------- ----------------- -----------------
+  All columns         Possible extra    Applied **Trim**  Standardized text
+                      spaces and        and **Clean**     values and
+                      non-printing                        removed unwanted
+                      characters in                       characters.
+                      text values                         
+
+  `Gender`            Inconsistent      Used **Replace    Ensured each
+                      category labels:  Values** to       gender category
+                      `F`, `Female`,    standardize the   has one
+                      `M`, `male`       values to         consistent label.
+                                        `Female` and      
+                                        `Male`            
+
+  `governorate`       Inconsistent      Applied           Standardized
+                      capitalization    **Capitalize Each governorate
+                                        Word**            names.
+
+  `scholarship_pct`   Values were       Divided the       Converted values
+                      stored as whole   values by `100`,  such as `50` into
+                      numbers rather    then changed the  `50%` (stored as
+                      than decimal      data type to      `0.50`).
+                      percentages       **Percentage**    
+  
+
